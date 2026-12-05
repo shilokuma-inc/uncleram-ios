@@ -157,7 +157,27 @@ struct SettingsScreen: View {
                 .buttonStyle(.plain)
             }
             versionFooter
+            copyrightFooter
         }
+    }
+
+    /// このアプリの著作権表示（`AppCopyright`）。年と名義は訳さずに出し、その下に無断の複製などができないことを書く
+    private var copyrightFooter: some View {
+        VStack(spacing: 6) {
+            Text(verbatim: AppCopyright.notice)
+                .scaledFont(.typewriter(11))
+                .foregroundStyle(Theme.subText)
+                .accessibilityIdentifier("settingsCopyright")
+            Text("このアプリのプログラム・絵・文章は、著作権で保護されています。許可なく複製・改変・再配布することはできません。")
+                .scaledFont(.mincho(12, .medium))
+                .foregroundStyle(Theme.subText)
+                .multilineTextAlignment(.center)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("settingsCopyrightNotice")
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 8)
     }
 
     /// 版とビルド番号。Debug ビルドと TestFlight では、続けて 5 回タップすると「計測」ボタンの表示を切り替える（#51）
