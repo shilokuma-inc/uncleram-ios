@@ -174,6 +174,8 @@ final class UncleRAMUITests: XCTestCase {
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
         settings.tap()
         XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 5))
+        // いちばん下の著作権表示（#55）。年と名義は訳さない
+        XCTAssertEqual(app.staticTexts["settingsCopyright"].label, "© 2026 Takumi Muraishi")
         app.buttons["閉じる"].tap()
         XCTAssertTrue(app.buttons["献上をはじめる"].waitForExistence(timeout: 5))
     }
